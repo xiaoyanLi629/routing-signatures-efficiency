@@ -1,0 +1,176 @@
+{
+ "WM": {
+  "yeo7_observed": "FPN",
+  "yeo7_expected": [
+   "FPN",
+   "DAN"
+  ],
+  "yeo7_match": true,
+  "yeo7_selectivity": 0.084672139270493,
+  "cole12_observed": "Frontoparietal",
+  "cole12_expected": [
+   "Dorsal-Attention",
+   "Frontoparietal",
+   "Posterior-Multimodal"
+  ],
+  "cole12_match": true,
+  "cole12_top3": [
+   "Frontoparietal",
+   "Dorsal-Attention",
+   "Cingulo-Opercular"
+  ],
+  "sparsity_composite_high": 0.2932075546106161,
+  "sparsity_composite_low": 0.29535387330039997,
+  "sparsity_d": -0.09057964144036412,
+  "sparsity_p": 0.6516231449774298,
+  "sparsity_p_fdr": 0.7602270024736681
+ },
+ "MOTOR": {
+  "yeo7_observed": "VAN",
+  "yeo7_expected": [
+   "SMN"
+  ],
+  "yeo7_match": false,
+  "yeo7_selectivity": 0.055161917190469145,
+  "cole12_observed": "Cingulo-Opercular",
+  "cole12_expected": [
+   "Somatomotor",
+   "Auditory"
+  ],
+  "cole12_match": false,
+  "cole12_top3": [
+   "Cingulo-Opercular",
+   "Somatomotor",
+   "Language"
+  ],
+  "sparsity_composite_high": 0.2894144330755746,
+  "sparsity_composite_low": 0.29451224192122616,
+  "sparsity_d": -0.21649632535497662,
+  "sparsity_p": 0.2816948858694114,
+  "sparsity_p_fdr": 0.49296605027146995
+ },
+ "LANGUAGE": {
+  "yeo7_observed": "DMN",
+  "yeo7_expected": [
+   "FPN",
+   "VAN"
+  ],
+  "yeo7_match": false,
+  "yeo7_selectivity": 0.10784239272631468,
+  "cole12_observed": "Default",
+  "cole12_expected": [
+   "Cingulo-Opercular",
+   "Language",
+   "Frontoparietal",
+   "Posterior-Multimodal",
+   "Ventral-Multimodal"
+  ],
+  "cole12_match": false,
+  "cole12_top3": [
+   "Default",
+   "Language",
+   "Ventral-Multimodal"
+  ],
+  "sparsity_composite_high": 0.29923395451911466,
+  "sparsity_composite_low": 0.2941526117746109,
+  "sparsity_d": 0.23468797309807812,
+  "sparsity_p": 0.2434635288971487,
+  "sparsity_p_fdr": 0.49296605027146995
+ },
+ "SOCIAL": {
+  "yeo7_observed": "DAN",
+  "yeo7_expected": [
+   "DMN"
+  ],
+  "yeo7_match": false,
+  "yeo7_selectivity": 0.0828985105707093,
+  "cole12_observed": "Language",
+  "cole12_expected": [
+   "Default"
+  ],
+  "cole12_match": false,
+  "cole12_top3": [
+   "Language",
+   "Ventral-Multimodal",
+   "Posterior-Multimodal"
+  ],
+  "sparsity_composite_high": 0.2766599568276661,
+  "sparsity_composite_low": 0.2823283735856855,
+  "sparsity_d": -0.2500844860921007,
+  "sparsity_p": 0.2141227133018727,
+  "sparsity_p_fdr": 0.49296605027146995
+ },
+ "RELATIONAL": {
+  "yeo7_observed": "FPN",
+  "yeo7_expected": [
+   "FPN",
+   "DAN"
+  ],
+  "yeo7_match": true,
+  "yeo7_selectivity": 0.15785653381166043,
+  "cole12_observed": "Frontoparietal",
+  "cole12_expected": [
+   "Dorsal-Attention",
+   "Frontoparietal",
+   "Posterior-Multimodal"
+  ],
+  "cole12_match": true,
+  "cole12_top3": [
+   "Frontoparietal",
+   "Language",
+   "Visual2"
+  ],
+  "sparsity_composite_high": 0.2924564461160026,
+  "sparsity_composite_low": 0.29370596459484594,
+  "sparsity_d": -0.055750008805300844,
+  "sparsity_p": 0.7810240087590485,
+  "sparsity_p_fdr": 0.7810240087590485
+ },
+ "EMOTION": {
+  "yeo7_observed": "VIS",
+  "yeo7_expected": [
+   "LIM"
+  ],
+  "yeo7_match": false,
+  "yeo7_selectivity": 0.09874763745957982,
+  "cole12_observed": "Ventral-Multimodal",
+  "cole12_expected": [
+   "Orbito-Affective"
+  ],
+  "cole12_match": false,
+  "cole12_top3": [
+   "Ventral-Multimodal",
+   "Visual1",
+   "Visual2"
+  ],
+  "sparsity_composite_high": 0.3215992452219629,
+  "sparsity_composite_low": 0.3262830170356621,
+  "sparsity_d": -0.18413614667010714,
+  "sparsity_p": 0.35947798281238386,
+  "sparsity_p_fdr": 0.5032691759373373
+ },
+ "GAMBLING": {
+  "yeo7_observed": "LIM",
+  "yeo7_expected": [
+   "FPN"
+  ],
+  "yeo7_match": false,
+  "yeo7_selectivity": 0.1551629120658541,
+  "cole12_observed": "Auditory",
+  "cole12_expected": [
+   "Frontoparietal",
+   "Posterior-Multimodal"
+  ],
+  "cole12_match": false,
+  "cole12_top3": [
+   "Auditory",
+   "Visual1",
+   "Orbito-Affective"
+  ],
+  "sparsity_composite_high": 0.3042020199221516,
+  "sparsity_composite_low": 0.309699033748931,
+  "sparsity_d": -0.2184463673756063,
+  "sparsity_p": 0.2774090463487308,
+  "sparsity_p_fdr": 0.49296605027146995
+ }
+}

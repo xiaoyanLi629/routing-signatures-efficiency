@@ -6,7 +6,9 @@
 
 **Xiaoyan Li · Cuicui Jiang · Jiaoping Chen · Yujia Du · Jiaxuan Wei · Xingyue Liu · Rumei Yang**
 
-*IEEE International Conference on Bioinformatics and Biomedicine (BIBM 2026), regular paper*
+*Accepted at the IEEE International Conference on Bioinformatics and Biomedicine (BIBM 2026), Dallas, 1–4 December 2026*
+
+**[Interactive page](https://lixiaoyan629.com/routing-signatures-efficiency/)**: leave one task out of the routing profile, and see why a pairwise p-value lies.
 
 [![Conference](https://img.shields.io/badge/IEEE%20BIBM-2026-00629B)](https://www3.cs.stonybrook.edu/~bibm2026/)
 [![Data](https://img.shields.io/badge/data-HCP%20Young%20Adult-6f42c1)](https://www.humanconnectome.org/study/hcp-young-adult)

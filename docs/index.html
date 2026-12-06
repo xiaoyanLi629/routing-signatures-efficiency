@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing-level signatures of cognitive efficiency · interactive page</title>
+<meta name="description" content="Interactive companion to the IEEE BIBM 2026 paper. Leave one fMRI task out of the routing profile and watch the only surviving signature collapse, then see why the common pairwise p-value overstates significance by about 28 orders of magnitude.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#stage">Routing signatures</a>
+  <nav aria-label="Sections">
+    <a href="#question">The question</a>
+    <a href="#pairwise">Pairwise p-values</a>
+    <a href="#pooling">Pooling</a>
+    <a href="#findings">Findings</a>
+    <a href="#method">Method</a>
+    <a href="#cite">Cite</a>
+  </nav>
+  <a href="https://github.com/xiaoyanLi629/routing-signatures-efficiency/blob/main/papers/conference_BIBM2026/BIBM2026_paper.pdf">Paper</a>
+  <a href="https://github.com/xiaoyanLi629/routing-signatures-efficiency">Code</a>
+</header>
+
+<main>
+
+<!-- ============ stage: the live object ============ -->
+<section class="stage" id="stage" aria-label="Interactive stack of the seven task maps">
+  <div class="viewer" id="viewer">
+    <canvas class="gl" id="gl" role="img" aria-label="Seven group-mean task activation maps stacked as translucent layers. Drag to rotate. Click a layer to leave that task out of the routing profile."></canvas>
+    <img class="fallback" id="fallback" src="data/fig_task_maps.jpg" alt="The seven group-mean task activation maps of the paper's Figure 1, side by side" hidden>
+    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+    <div class="rail" id="rail" role="group" aria-label="Leave a task out of the routing profile"></div>
+    <p class="hint" id="hint">Drag to turn the stack. Click a layer, or its name, to leave that task out.</p>
+    <div class="gchip" id="gchip" aria-hidden="true"></div>
+    <svg class="gauge" id="gauge" viewBox="0 0 132 330" role="img" aria-label="Gauge of the group difference in routing consistency" preserveAspectRatio="xMinYMin meet"></svg>
+    <div class="taskcard" id="taskcard" aria-live="polite"></div>
+    <div class="maplegend"><span>−1.4</span><i class="bar" aria-hidden="true"></i><span>+1.4</span><span class="cap">group-mean activation, z-scored across 360 parcels, N = 100</span></div>
+    <div class="loading" id="loading">Loading the seven maps…</div>
+  </div>
+
+  <div class="panel">
+    <h1>Routing-level signatures of cognitive efficiency</h1>
+    <p class="sub">Only inter-subject routing consistency survives FDR, with a pairwise-correlation caveat</p>
+    <p class="lead">Four candidate brain signatures of efficient thinking were tested together in 100 Human Connectome Project participants. One survives correction for multiple comparisons: efficient people route task information more like one another. But the effect is carried by the working-memory task that also defines who counts as efficient, and the usual test of it overstates its significance by about 28 orders of magnitude.</p>
+    <p class="meta"><span class="st" data-s="done">Accepted · IEEE BIBM 2026, Dallas</span><span class="chip" data-a="brain">brain</span><span class="chip" data-a="llm">llm</span></p>
+
+    <div class="ctl" role="group" aria-labelledby="lbl-state">
+      <span id="lbl-state">Routing profile is built from</span>
+      <div class="seg" id="seg"></div>
+    </div>
+
+    <div class="readout" aria-live="polite">
+      <span class="v" id="rd-v">+0.52</span>
+      <span class="k" id="rd-k">Cohen’s d, high minus low efficiency, all seven tasks</span>
+    </div>
+    <p class="detail" id="rd-detail"></p>
+  </div>
+</section>
+
+<noscript><div class="in"><p class="note">The interactive objects on this page need JavaScript. The paper and the group-level results are linked in the top bar and in the Method section.</p></div></noscript>
+
+<!-- ============ the question ============ -->
+<section class="band" id="question">
+  <div class="in qgrid">
+    <div class="qtext">
+      <h2>The question</h2>
+      <p class="lede">The neural efficiency idea says that more capable brains get a task done with less neural effort. The paper turns that idea into four properties of how a brain routes information during a task, and asks which of them, if any, tells efficient performers from the rest.</p>
+      <p>Efficiency is defined from behaviour alone: working-memory accuracy divided by relative reaction time, split at the median into 50 high-efficiency and 50 low-efficiency participants. The brain data are the seven task-fMRI experiments of the Human Connectome Project, each reduced to one activation map per person. Individual-differences studies usually examine one such property at a time. To the authors’ knowledge these four had not been tested jointly, with a behaviour-derived label and multiple-comparison control.</p>
+      <p>The paper also checks the checking. The natural test for consistency correlates every pair of people within a group, and on these data that test is wildly overconfident. The first explorer below shows why.</p>
+    </div>
+    <ul class="plain cands">
+      <li><b>Sparsity.</b> Activation is concentrated in fewer cortical parcels.</li>
+      <li><b>Canonical engagement.</b> Each task is carried by the network one would expect, for example the frontoparietal network for working memory.</li>
+      <li><b>Consistency.</b> Efficient people route information more like one another.</li>
+      <li><b>Modularity.</b> The networks separate into cleaner modules.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ explorers ============ -->
+<section class="band dark" id="explore">
+  <div class="in">
+
+    <div class="xp" id="pairwise">
+      <div class="xp-head">
+        <h2>Why a pairwise p-value lies</h2>
+        <p class="lede">To ask whether efficient people route more alike, the obvious analysis correlates every pair of people inside a group and compares the two piles of correlations with a t-test. With 50 people per group that makes 1,225 pairs per group, but each person sits in 49 of them. The pairs are not independent, so the test behaves as if it had about 2,450 observations when it has 100 people. Drag the marker along the axis and see where each test thinks the observed difference falls.</p>
+      </div>
+
+      <div class="xp-main">
+        <div class="xp-plot">
+          <div class="plotbox" id="plotbox">
+            <canvas id="pairCanvas" role="img" aria-label="Three null distributions on one axis: the narrow null implied by the naive pairwise t-test, the null of the subject-level leave-one-out test, and the label-permutation null, with a draggable marker for the observed difference."></canvas>
+            <div class="marker" id="marker" role="slider" tabindex="0" aria-label="Observed difference in mean within-group correlation" aria-valuemin="-0.12" aria-valuemax="0.12" aria-valuenow="0.07" aria-valuetext="plus 0.07"></div>
+          </div>
+          <canvas id="rulerCanvas" class="ruler" role="img" aria-label="Ruler of p-values on a logarithmic scale, in orders of magnitude, with the three tests and the paper's values marked."></canvas>
+          <p class="sr" id="pairSr" aria-live="polite"></p>
+        </div>
+
+        <div class="xp-side">
+          <div class="ctl"><label for="inN">People per group <b id="outN" class="num">50</b></label><input type="range" id="inN" min="10" max="150" step="5" value="50"></div>
+          <div class="ctl"><label for="inRho">How alike two people are <b id="outRho" class="num">r = 0.404</b></label><input type="range" id="inRho" min="0.05" max="0.7" step="any" value="0.404"></div>
+          <div class="ctl"><label for="inGap">True extra alikeness in the high group <b id="outGap" class="num">+0.069</b></label><input type="range" id="inGap" min="0" max="0.15" step="any" value="0.0685"></div>
+          <div class="btnrow">
+            <button class="btn" id="btnNew" type="button">New cohort</button>
+            <button class="btn" id="btnPaper" type="button">Paper’s values</button>
+            <button class="btn" id="btnNull" type="button">No real difference</button>
+          </div>
+
+          <table class="data reads" id="reads">
+            <thead><tr><th scope="col">Test</th><th scope="col">Toy cohort</th><th scope="col">Paper, HCP</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><i class="dot" style="--c:var(--dti-x)"></i>Naive pairwise t</th><td id="pn" class="num"></td><td class="num" id="pnPaper"></td></tr>
+              <tr><th scope="row"><i class="dot" style="--c:var(--dti-z)"></i>Subject-level LOO</th><td id="pl" class="num"></td><td class="num" id="plPaper"></td></tr>
+              <tr><th scope="row"><i class="dot" style="--c:var(--dti-y)"></i>Label permutation</th><td id="pp" class="num"></td><td class="num" id="ppPaper"></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="gapNote"></p>
+        </div>
+      </div>
+
+      <div class="xp-foot">
+        <div class="fptest">
+          <button class="btn" id="btnRun" type="button">Run 150 new cohorts at these settings</button>
+          <div class="fpbars" id="fpbars" aria-live="polite"></div>
+        </div>
+        <p class="note"><b>This is an illustration, not HCP data.</b> Each toy participant is a routing profile of 25 independent features: a shared template plus personal noise, mixed so that two people in the same group correlate at the chosen r, with the high group more alike by the chosen difference. The real profiles have 49 numbers but are strongly structured; 25 independent features reproduce the paper’s permutation-null width (SD 0.029) and its 4.9-fold gap to the naive null. The first cohort was picked by a seed search because it lands close to the paper’s observed numbers; “New cohort” draws others. The counter below is not a result of the paper: set the true difference to 0 and run it to see how often each test claims an effect that is not there.</p>
+      </div>
+    </div>
+
+    <div class="xp" id="pooling">
+      <div class="xp-head">
+        <h2>Sparser than what? It depends on what you pool</h2>
+        <p class="lede">Mixture-of-experts language models send each token to a few experts. Pooled over all of a model’s layers, expert use is almost uniform. Inside a single layer it can be far more concentrated than the cortex. Both statements are true, so a comparison has to say what is pooled. Choose a model, then click layers in the strip to pool them.</p>
+      </div>
+      <div class="xp-main moe">
+        <div class="xp-plot">
+          <div class="seg" id="moeSeg" role="group" aria-label="Model"></div>
+          <canvas id="moeCanvas" role="img" aria-label="Expert use relative to an even split, for the selected layers pooled together."></canvas>
+          <div class="strip" id="strip" role="group" aria-label="Layers of the model. Each bar is one layer; its height is that layer's Gini coefficient. Press to include the layer in the pool."></div>
+          <div class="btnrow"><button class="btn" id="moeAll" type="button">Pool all layers</button><button class="btn" id="moeOne" type="button">One layer</button></div>
+        </div>
+        <div class="xp-side">
+          <div class="readout"><span class="v" id="gv">0.86</span><span class="k" id="gk">Gini coefficient of expert use in the selected layers</span></div>
+          <svg id="ginibar" class="ginibar" viewBox="0 0 400 112" role="img" aria-label="Gini scale from 0 to 1 with the selected pool, all layers pooled, and the cortex marked"></svg>
+          <p class="note" id="gnote"></p>
+          <p class="note">The Gini coefficient measures concentration: 0 when every expert (or parcel) is used equally, 1 when one does all the work. Cortex values are for the 360 parcels of the HCP atlas in the same 100 participants, or for <i>k</i> random parcels with <i>k</i> equal to the model’s expert count. MoE counts come from 318 text sequences in seven categories; the pairing with the seven fMRI tasks is an analogy, not a matched manipulation. The paper reports no inferential test for cortex versus MoE, because three models give no meaningful sampling unit.</p>
+          <p class="note" id="mantel"></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ findings ============ -->
+<section class="band" id="findings">
+  <div class="in">
+    <h2>What was found, and what was not</h2>
+    <p class="lede">Four candidates, one primary test each, one value per participant. The bars show Cohen’s d, high minus low efficiency, with 95 % confidence intervals.</p>
+    <div class="forest" id="forest" role="group" aria-label="Effect sizes and intervals for the four hypotheses"></div>
+    <p class="note">FDR family for the primary correction is {H1, H3, H4}; H2 had no pre-specified group test and enters only a four-test sensitivity family. <i>p</i> values are two-sided; BF<sub>10</sub> uses a JZS prior. An equivalence test to |d| &lt; 0.5 was significant only for H2 (<i>p</i> = 0.036). Source: paper Table III and results/summary/camera_ready_analyses.json. The row without working memory is from the paper’s text; its confidence interval is not reported.</p>
+
+    <div class="twocol">
+      <div>
+        <h3>What held</h3>
+        <ul class="plain">
+          <li>Routing consistency separates the groups: d = +0.52, 95 % CI +0.12 to +0.92, Welch <i>p</i> = 0.011, FDR-adjusted <i>p</i> = 0.033.</li>
+          <li>It agrees under other tests: label permutation <i>p</i> = 0.018, Mann-Whitney <i>p</i> = 0.013, head motion as a covariate <i>p</i> = 0.013, and a Bayes factor of 4.0, which is moderate evidence.</li>
+          <li>It tracks the continuous efficiency score as well: <i>r</i> = 0.36, 95 % CI 0.18 to 0.52, <i>p</i> = 0.0002.</li>
+          <li>Motion does not explain it: mean relative displacement was 0.089 mm and did not differ between groups (<i>p</i> = 0.64).</li>
+          <li>The efficiency label is reasonably stable: run-to-run reliability <i>r</i> = 0.80, and 84 % of participants fall on the same side of the median in both runs.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What did not hold</h3>
+        <ul class="plain">
+          <li>Without the working-memory task the group difference falls to d = +0.19 (<i>p</i> = 0.34, permutation <i>p</i> = 0.38). The effect is carried by the task that also defines efficiency.</li>
+          <li>Sparsity (d = −0.26, in the direction opposite to the neural-efficiency prediction), canonical task-network engagement (2 of 7 tasks, against a chance expectation of 1.4) and modularity (d = +0.19) are not supported.</li>
+          <li>The interval is wide: effects from d ≈ 0.1 to 0.9 fit the data. Resolving the lower end would need about 1,100 participants per group; replicating d = 0.52 at 80 % power needs about 60.</li>
+          <li>HCP twins and siblings are not modelled, the data were not ICA-FIX denoised, the sample is one narrow healthy young-adult cohort, and efficiency comes from one session of one task.</li>
+          <li>Cortex is more concentrated than MoE expert use pooled over layers (about 3.3 times), but not than every single MoE layer, and cortex and MoE routing share no detectable category structure.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="verdict">The paper’s own reading: routing consistency is at most a candidate marker of efficient cognition. Testing it needs an efficiency measure that is independent of the imaged tasks, and subject-level inference.</p>
+  </div>
+</section>
+
+<!-- ============ method ============ -->
+<section class="band alt" id="method">
+  <div class="in">
+    <h2>Data and method</h2>
+    <div class="cols">
+    <p><b>Participants.</b> HCP Young Adult task fMRI from 100 healthy adults (53 female), the first 100 by subject ID with complete data for all seven tasks in both phase-encoding directions. MSMAll-aligned minimally preprocessed time series without ICA-FIX. No motion threshold was used for selection; mean relative displacement was 0.089 mm (SD 0.030) and no run exceeded 0.5 mm.</p>
+    <p><b>Activation.</b> For each run, a block-design GLM on the 360 parcel time series of HCP-MMP1.0 with the SPM canonical haemodynamic response and a 128 s high-pass basis. Standard HCP contrasts, LR and RL averaged and z-scored across parcels, give a 100 × 7 × 360 array. Parcels are grouped into the 12 Cole-Anticevic networks and collapsed to seven Yeo-like networks.</p>
+    <p><b>Statistics.</b> One primary outcome per hypothesis, one value per participant, Benjamini-Hochberg correction over {H1, H3, H4}, Cohen’s d with 95 % CI, an equivalence test and a JZS Bayes factor. The H3 statistic for participant <i>i</i> is the correlation between their 7 × 7 routing profile and the mean profile of the other members of their group, compared between groups with a Welch t-test and, as the confirmatory check, a 10,000-shuffle label permutation.</p>
+    <p><b>Mixture-of-experts.</b> Switch-base-8, Qwen1.5-MoE-A2.7B and DeepSeek-MoE-16B read on 318 text sequences of up to 128 tokens in seven categories; routing was taken from the router modules by forward hooks.</p>
+    <p><b>What is public and what is not.</b> The repository holds the code, the group-level results and the MoE routing outputs. HCP data are distributed by the Human Connectome Project under its open-access terms and are not redistributed, so nothing on this page is participant-level. The task maps are group means, the toy cohort is simulated, and the MoE layer counts are model outputs.</p>
+    <p><b>Where each number on this page comes from.</b> Statistics of the four hypotheses, the pairwise-test comparison, the cortex Gini values and the Mantel tests are read from <code>results/summary/*.json</code>; MoE layer counts from <code>results/moe_corrected/</code>. The numbers for dropping a task (0.19, 0.44 to 0.66, 0.74, <i>r</i> = 0.15) appear only in the camera-ready paper: <code>scripts/s10_h3_task_dependence.py</code> computes them, but its output file is not among the published summaries. The seven maps are decoded from the paper’s Figure 1 by matching its colour bar, so they are for looking at, not for re-measuring. <code>data/README.md</code> lists every file and how it was made.</p>
+    <div class="cite"><pre>conda create -n routing python=3.10 -y &amp;&amp; conda activate routing
+pip install -r requirements.txt
+# with HCP credentials, then about 15 min on 8 processes:
+python tools/download_hcp.py --n-subjects 100 --output data/
+HCP_DATA_ROOT=data PYTHON=python scripts/run_glmfix.sh</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ cite ============ -->
+<section class="band" id="cite">
+  <div class="in">
+    <h2>Cite</h2>
+    <div class="cite"><pre>@inproceedings{li2026routing,
+  title     = {Routing-Level Signatures of Cognitive Efficiency: Only Inter-Subject Routing
+               Consistency Survives {FDR}, with a Pairwise-Correlation Caveat},
+  author    = {Li, Xiaoyan and Jiang, Cuicui and Chen, Jiaoping and Du, Yujia and
+               Wei, Jiaxuan and Liu, Xingyue and Yang, Rumei},
+  booktitle = {Proceedings of the IEEE International Conference on Bioinformatics and
+               Biomedicine (BIBM)},
+  year      = {2026}
+}</pre></div>
+    <p class="authors">Xiaoyan Li (Michigan State University), Cuicui Jiang (Inner Mongolia University), Jiaoping Chen (University of Baltimore), Yujia Du (Suzhou MetaCortex Intelligence Technology), Jiaxuan Wei and Xingyue Liu (Taiyuan University of Technology), Rumei Yang (Nanjing Medical University, corresponding author, rumeiyang@njmu.edu.cn).</p>
+    <p class="note">Data were provided by the Human Connectome Project, WU-Minn Consortium (Principal Investigators David Van Essen and Kamil Ugurbil; 1U54MH091657), funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research, and by the McDonnell Center for Systems Neuroscience at Washington University. As stated in the paper, Claude (Anthropic) assisted with analysis code, drafting parts of the Results and Discussion, and language editing; the authors verified all content and take full responsibility for it. The paper’s acknowledgment lists no funding other than the HCP data resource.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="sitefoot"><div class="in">Code and this page are released under the <a href="https://github.com/xiaoyanLi629/routing-signatures-efficiency/blob/main/LICENSE">MIT licence</a>. Fonts: Bricolage Grotesque and Newsreader (SIL OFL). Three.js (MIT). No cookies, no analytics, no external requests.</div></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

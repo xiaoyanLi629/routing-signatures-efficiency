@@ -1,5 +1,7 @@
 # HCP data and model weights are never versioned
 data/
+# ...except the group-level and simulated files behind the interactive page (docs/data/README.md says what each is)
+!docs/data/
 models/
 # Pipeline outputs (the paper's group-level numbers live in results/summary/)
 results/run_*/

@@ -76,6 +76,8 @@ ttest_ind([loo[i] for i in high],
 
 Back it with a label-permutation test ([`scripts/s03b_h3_robust.py`](scripts/s03b_h3_robust.py)), which needs no independence assumption at all. On an earlier, flawed first-level model the naive test was just as confident (*p* = 10<sup>−17</sup>) while subject-level inference sat at *p* ≈ 0.05 — the naive test reports an overwhelming effect whether or not one is there.
 
+A note on the result files: `results/summary/routing_analysis.json` is the raw output of `scripts/s03_routing_patterns.py`, and its `hypothesis_H3` block still holds the naive pairwise test (*p* = 1.0 × 10<sup>−30</sup>, labelled "SUPPORTED"). That is the test this section argues against, and the paper does not use it. The H3 result of the paper is the subject-level one in [`results/summary/h3_robust.json`](results/summary/h3_robust.json), which is what `scripts/s06b_hypothesis_fdr.py` reads for the FDR correction.
+
 <p align="center"><img src="assets/fig_null_distributions.png" width="460" alt="Naive, LOO and permutation null distributions on one axis"></p>
 
 ## Task maps
@@ -94,7 +96,7 @@ Group-mean task-evoked activation (*N* = 100) on the HCP-MMP1.0 atlas. Parcel-le
 Three open-weight MoE language models (Switch-base-8, Qwen1.5-MoE-A2.7B, DeepSeek-MoE-16B) were run on 318 text sequences in seven categories paired with the seven fMRI tasks.
 
 - **Pooled over layers**, expert use is near-uniform (Gini 0.04–0.25) and category-blind.
-- **Cortex** is ~0.44 whether computed on all 360 parcels or on *k* = 8/60/64 random parcels, so the gap is not a unit-count artifact.
+- **Cortex** has a Gini of 0.445 on all 360 parcels and 0.39, 0.44 and 0.44 on *k* = 8, 60 and 64 random parcels, so the gap to the MoE models is not a unit-count artifact.
 - **Single layers** are far more concentrated (DeepSeek mean 0.76) because layers favor different experts and cancel when pooled.
 - Brain task-similarity and MoE category-similarity structure do not match (Mantel *p* ≥ 0.77).
 
